@@ -1,0 +1,26 @@
+LINUX
+manual
+python3 preprocess.py crop_recommendation_dataset.csv > data_clean.txt
+Inisialisasi
+python3 init_tree.py 5
+
+Iterasi 1
+python3 assign.py data_clean.txt tree.json > data_assigned.txt
+cat data_assigned.txt | python3 mapper.py | sort | python3 reducer.py > splits_raw.txt
+python3 build_tree.py tree.json splits_raw.txt data_assigned.txt
+
+Iterasi 2 (assign ulang data ke node baru!)
+python3 assign.py data_clean.txt tree.json > data_assigned.txt
+cat data_assigned.txt | python3 mapper.py | sort | python3 reducer.py > splits_raw.txt
+python3 build_tree.py tree.json splits_raw.txt data_assigned.txt
+
+Iterasi 3... sampai tidak ada node yang bisa di-split lagi
+ ... (ulangi sampai splits_raw.txt kosong atau semua node adalah daun)
+
+Prediksi
+python3 predict.py tree.json data_clean.txt predictions.txt
+
+otomatis
+./driver.sh
+
+windows
